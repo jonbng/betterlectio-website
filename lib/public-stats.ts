@@ -7,7 +7,7 @@ import { getSupabaseAdmin } from "@/lib/supabase"
 const DAY_MS = 86_400_000
 const PAGE_SIZE = 1_000
 const MILESTONES = [
-  1, 100, 500, 1_000, 2_500, 5_000, 10_000, 25_000, 50_000, 100_000,
+  1, 100, 500, 1_000, 2_000, 3_000, 5_000, 10_000, 25_000, 50_000, 100_000,
 ]
 
 type StudentRow = {
@@ -223,44 +223,52 @@ function fallbackStats(): PublicStats {
     ["2026-05-18", 500],
     ["2026-08-11", 1_000],
     ["2026-09-09", 2_000],
-    ["2026-09-23", 2_500],
-    ["2026-10-03", 2_800],
+    ["2026-10-07", 3_000],
+    ["2026-10-27", 3_445],
   ] as const
 
   return {
-    totalStudents: 2_800,
-    totalSchools: 170,
+    totalStudents: 3_445,
+    totalSchools: 174,
     weeklyActiveStudents: null,
-    newStudentsThisWeek: 200,
-    totalFeedback: 327,
+    newStudentsThisWeek: 207,
+    totalFeedback: 369,
     firstStudentAt: "2026-03-23T00:00:00.000Z",
-    updatedAt: "2026-10-03T00:00:00.000Z",
+    updatedAt: "2026-10-27T00:00:00.000Z",
     growth: snapshot.map(([date, total]) => ({ date, total })),
     milestones: snapshot.slice(0, -1).map(([date, value]) => ({ date, value })),
     milestoneStory: {
-      from: { value: 1_000, date: "2026-08-11" },
-      to: { value: 2_500, date: "2026-09-23" },
-      days: 43,
+      from: { value: 2_000, date: "2026-09-09" },
+      to: { value: 3_000, date: "2026-10-07" },
+      days: 28,
     },
     nextMilestone: 5_000,
     schoolNames: [
-      "Aurehøj Gymnasium",
-      "Birkerød Gymnasium",
-      "Egaa Gymnasium",
-      "Gefion Gymnasium",
-      "GUX Nuuk",
-      "HCØ Lyngby",
-      "Nørre Gymnasium",
-      "Rysensteen Gymnasium",
-      "Sankt Annæ Gymnasium",
-      "Sorø Akademi",
+      "Allerød Gym",
+      "Det frie Gym",
+      "Falkoner Gym",
+      "GBS Nuuk",
+      "GUX Sisimiut",
+      "Herlufsholm",
+      "I. Jespersens",
+      "Køge EUD",
+      "Mercan. T&M",
+      "NEG Kalund.",
+      "Odense Kat",
+      "Rosk. Tekn.",
+      "Silkeborg Gym",
+      "Stenhus Gym",
+      "Tradium Rådm",
+      "Vesthimmer",
+      "ZBC Ring HTX",
+      "Århus Akademi",
     ],
     reachesGreenland: true,
     isFallback: true,
   }
 }
 
-export const getPublicStats = unstable_cache(fetchStats, ["public-stats-v2"], {
+export const getPublicStats = unstable_cache(fetchStats, ["public-stats-v3"], {
   revalidate: 3_600,
   tags: ["public-stats"],
 })
