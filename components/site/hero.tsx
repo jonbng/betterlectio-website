@@ -6,7 +6,15 @@ import { ArrowRight } from "@/components/site/icons"
 import { siteContainerClass, siteEyebrow } from "@/components/site/styles"
 import { cn } from "@/lib/utils"
 
-export function Hero({ schoolCount }: { schoolCount: number }) {
+const number = new Intl.NumberFormat("da-DK")
+
+export function Hero({
+  studentCount,
+  schoolCount,
+}: {
+  studentCount: number
+  schoolCount: number
+}) {
   return (
     <section
       className={cn(
@@ -25,7 +33,7 @@ export function Hero({ schoolCount }: { schoolCount: number }) {
           og faktisk til at finde rundt i. På din telefon og i din browser.
         </p>
 
-        <HeroCta />
+        <HeroCta studentCount={studentCount} />
 
         <div className="mt-2">
           <Link
@@ -53,7 +61,7 @@ export function Hero({ schoolCount }: { schoolCount: number }) {
           </div>
           <p className="text-sm font-medium text-ink-muted">
             Allerede skiftet: elever på{" "}
-            <b className="font-bold text-ink">{schoolCount}</b> gymnasier.
+            <b className="font-bold text-ink">{number.format(schoolCount)}</b> skoler.
           </p>
         </div>
       </div>

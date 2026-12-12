@@ -58,10 +58,18 @@ function Stars() {
   )
 }
 
-export function SocialProof({ schoolCount }: { schoolCount: number }) {
+const number = new Intl.NumberFormat("da-DK")
+
+export function SocialProof({
+  studentCount,
+  schoolCount,
+}: {
+  studentCount: number
+  schoolCount: number
+}) {
   const stats = [
-    { value: "2500+", label: "elever bruger det" },
-    { value: `${schoolCount}`, label: "gymnasier" },
+    { value: number.format(studentCount), label: "elever har taget det i brug" },
+    { value: number.format(schoolCount), label: "skoler" },
     { value: "5", label: "platforme" },
     { value: "100%", label: "open source" },
   ]

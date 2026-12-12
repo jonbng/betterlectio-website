@@ -38,6 +38,21 @@ export const metadata: Metadata = {
 
 const FOUNDER_WEBSITE = "https://jonathanbangert.com"
 
+// Press contact, written out in plain text so journalists can copy it.
+const PRESS_EMAIL = "jonathan@betterlectio.dk"
+// Optional. The phone line is hidden while this is empty.
+const PRESS_PHONE = ""
+const PRESS_PHONE_HREF = PRESS_PHONE.replace(/[^+\d]/g, "")
+
+// Update the age on Jonathan's birthday.
+const FOUNDER_AGE = 18
+const FOUNDER_HOMETOWN = "Sorø"
+const AVAILABILITY = "Jonathan er i Danmark og klar til interview frem til 4. januar 2027."
+
+// Approved by Jonathan on 12 Dec 2026.
+const FOUNDER_QUOTE =
+  "Jeg byggede BetterLectio, fordi jeg selv skulle bruge Lectio flere gange om dagen og blev ved med at fare vild i det. Når tusindvis af elever selv vælger at skifte, siger det noget om, hvor meget en god brugerflade betyder."
+
 const LOGO_ASSETS = [
   {
     src: "/press/logos/betterlectio-app-icon.svg",
@@ -209,6 +224,42 @@ function Fact({
   )
 }
 
+function PressContact({ tone = "light" }: { tone?: "light" | "dark" }) {
+  const dark = tone === "dark"
+  const linkClass = cn(
+    "font-bold underline decoration-2 underline-offset-4",
+    dark
+      ? "text-white decoration-white/30 hover:decoration-white"
+      : "text-ink decoration-line hover:decoration-ink"
+  )
+
+  return (
+    <dl
+      className={cn(
+        "grid gap-x-4 gap-y-1 text-[15px] leading-[1.6] grid-cols-[auto_1fr]",
+        dark ? "text-white/65" : "text-ink-muted"
+      )}
+    >
+      <dt>Mail</dt>
+      <dd>
+        <a href={`mailto:${PRESS_EMAIL}`} className={linkClass}>
+          {PRESS_EMAIL}
+        </a>
+      </dd>
+      {PRESS_PHONE ? (
+        <>
+          <dt>Telefon</dt>
+          <dd>
+            <a href={`tel:${PRESS_PHONE_HREF}`} className={linkClass}>
+              {PRESS_PHONE}
+            </a>
+          </dd>
+        </>
+      ) : null}
+    </dl>
+  )
+}
+
 function AssetCard({
   src,
   alt,
@@ -335,9 +386,9 @@ export default async function PressePage() {
   const shortDescription =
     "BetterLectio er en gratis og uafhængig brugerflade til Lectio, bygget af elever og ledet af gymnasieelev Jonathan Bangert. BetterLectio er ikke tilknyttet MaCom A/S."
 
-  const fullDescription = `BetterLectio er en gratis og uafhængig brugerflade til Lectio, skabt og ledet af gymnasieelev Jonathan Bangert. Han begyndte projektet på Sorø Akademi for at skabe en mere overskuelig oplevelse af det system, han selv brugte hver dag. BetterLectio blev offentligt tilgængeligt i marts 2026 og findes i dag til iOS, Android, Chrome, Firefox og Edge. Elliott Friedrich har bidraget væsentligt til iOS-appen. ${students} elevprofiler fra ${schools} skoler er registreret i BetterLectio. Projektet har ingen omsætning og er ikke tilknyttet MaCom A/S.`
+  const fullDescription = `BetterLectio er en gratis og uafhængig brugerflade til Lectio, skabt og ledet af den ${FOUNDER_AGE}-årige gymnasieelev Jonathan Bangert fra ${FOUNDER_HOMETOWN}. Han begyndte projektet på Sorø Akademi for at skabe en mere overskuelig oplevelse af det system, han selv brugte hver dag. BetterLectio blev offentligt tilgængeligt i marts 2026 og findes i dag til iOS, Android, Chrome, Firefox og Edge. Elliott Friedrich har bidraget væsentligt til iOS-appen. ${students} elevprofiler fra ${schools} skoler er registreret i BetterLectio. Projektet har ingen omsætning og er ikke tilknyttet MaCom A/S.`
 
-  const factsText = `BETTERLECTIO: FAKTA\n\n• ${students} elevprofiler registreret i BetterLectio\n• ${schools} skoler med mindst én registreret elevprofil\n• Første elevprofil registreret ${firstStudent}\n• Første offentlige udgivelse i marts 2026\n• Tilgængelig til iOS, Android, Chrome, Firefox og Edge\n• Gratis og uden annoncer\n• Skabt og ledet af Jonathan Bangert\n• Elliott Friedrich har bidraget væsentligt til iOS-appen\n• Ikke tilknyttet, godkendt eller drevet af MaCom A/S\n• Tal opdateret ${updated}\n\nKilde og metode: betterlectio.dk/stats`
+  const factsText = `BETTERLECTIO: FAKTA\n\n• ${students} elevprofiler registreret i BetterLectio\n• ${schools} skoler med mindst én registreret elevprofil\n• Første elevprofil registreret ${firstStudent}\n• Første offentlige udgivelse i marts 2026\n• Tilgængelig til iOS, Android, Chrome, Firefox og Edge\n• Gratis og uden annoncer\n• Skabt og ledet af Jonathan Bangert, ${FOUNDER_AGE} år, fra ${FOUNDER_HOMETOWN}\n• Elliott Friedrich har bidraget væsentligt til iOS-appen\n• Ikke tilknyttet, godkendt eller drevet af MaCom A/S\n• Tal opdateret ${updated}\n\nKilde og metode: betterlectio.dk/stats\n\nPressekontakt: ${[PRESS_EMAIL, PRESS_PHONE].filter(Boolean).join(" · ")}\n${AVAILABILITY}`
 
   const pressJsonLd = {
     "@context": "https://schema.org",
@@ -392,9 +443,16 @@ export default async function PressePage() {
             <div className="pb-1">
               <p className="max-w-[48ch] text-[clamp(18px,2vw,22px)] leading-[1.5] font-medium text-pretty text-ink-muted">
                 En gratis, uafhængig brugerflade til Lectio, bygget af elever og
-                ledet af gymnasieelev Jonathan Bangert. Her er fakta, baggrund,
-                billeder og direkte kontakt.
+                ledet af gymnasieelev Jonathan Bangert, {FOUNDER_AGE} år, fra{" "}
+                {FOUNDER_HOMETOWN}. Her er fakta, baggrund, billeder og direkte
+                kontakt.
               </p>
+              <p className="mt-5 max-w-[48ch] text-[15px] leading-[1.5] font-bold text-pretty text-ink">
+                {AVAILABILITY}
+              </p>
+              <div className="mt-4">
+                <PressContact />
+              </div>
               <div className="mt-7 flex flex-wrap gap-3">
                 <ProtectedPressEmail />
                 <a
@@ -934,6 +992,21 @@ export default async function PressePage() {
               <h2 className="mt-3 text-[clamp(32px,4.5vw,52px)] leading-none font-extrabold tracking-[-0.045em] text-balance">
                 Jonathan Bangert
               </h2>
+              <p className="mt-2 text-[17px] font-semibold text-ink-muted">
+                {FOUNDER_AGE} år, fra {FOUNDER_HOMETOWN}
+              </p>
+              <figure className="mt-7 max-w-[52ch]">
+                <blockquote className="text-[clamp(20px,2.2vw,24px)] leading-[1.4] font-bold tracking-[-0.015em] text-pretty text-ink">
+                  &ldquo;{FOUNDER_QUOTE}&rdquo;
+                </blockquote>
+                <figcaption className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
+                  <span>Jonathan Bangert, stifter af BetterLectio</span>
+                  <PressCopyButton
+                    text={`"${FOUNDER_QUOTE}" siger Jonathan Bangert, stifter af BetterLectio.`}
+                    label="Kopiér citat"
+                  />
+                </figcaption>
+              </figure>
               <p className="mt-6 max-w-[52ch] text-[17px] leading-[1.6] text-pretty text-ink-muted">
                 Jonathan skabte BetterLectio i sit første år på Sorø Akademi.
                 Han var frustreret over brugerfladen i et system, han selv
@@ -969,7 +1042,7 @@ export default async function PressePage() {
                 </a>
               </div>
               <p className="mt-5 text-sm leading-relaxed text-ink-muted">
-                Interview kan foregå på dansk eller engelsk. Se også projektets{" "}
+                {AVAILABILITY} Interview kan foregå på dansk eller engelsk. Se også projektets{" "}
                 <a
                   href="https://github.com/jonbng/betterlectio"
                   target="_blank"
@@ -1069,6 +1142,12 @@ export default async function PressePage() {
               materiale i et andet format. Henvendelser kan være på dansk eller
               engelsk.
             </p>
+            <p className="mx-auto mt-4 max-w-[590px] text-[18px] leading-[1.55] font-bold text-pretty text-white">
+              {AVAILABILITY}
+            </p>
+            <div className="mt-6 flex justify-center">
+              <PressContact tone="dark" />
+            </div>
             <ProtectedPressEmail
               tone="ghost"
               className="mt-8 border-white/20 px-7"

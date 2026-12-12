@@ -64,7 +64,9 @@ function CtaButton({
   )
 }
 
-export function HeroCta() {
+const number = new Intl.NumberFormat("da-DK")
+
+export function HeroCta({ studentCount }: { studentCount: number }) {
   // `null` until hydration → render the platform-neutral default pair.
   const detected = usePlatform()
   const { primary, secondary } = installFor(detected ?? "unknown")
@@ -108,7 +110,7 @@ export function HeroCta() {
           <Star />
         </span>
         <span>
-          <b className="font-bold text-ink">4,9</b> i gennemsnit · 2500+ elever
+          <b className="font-bold text-ink">4,9</b> i gennemsnit · {number.format(studentCount)} elever
         </span>
       </a>
 

@@ -16,11 +16,14 @@ import {
 import { JsonLd, siteJsonLd } from "@/components/site/structured-data"
 import { TrustBar } from "@/components/site/trust-bar"
 import { TrustSection } from "@/components/site/trust-section"
-import { getSchoolCount } from "@/lib/school-count"
+import { getPublicStats } from "@/lib/public-stats"
 import { cn } from "@/lib/utils"
 
 export default async function HomePage() {
-  const schoolCount = await getSchoolCount()
+  // Same source as /stats and /presse, so the numbers always match.
+  const stats = await getPublicStats()
+  const studentCount = stats.totalStudents
+  const schoolCount = stats.totalSchools
 
   return (
     <div className="site">
@@ -30,11 +33,11 @@ export default async function HomePage() {
       <SiteNav />
 
       <main className={siteMainClass}>
-        <Hero schoolCount={schoolCount} />
+        <Hero studentCount={studentCount} schoolCount={schoolCount} />
         <TrustBar />
         <Everywhere />
         <Features />
-        <SocialProof schoolCount={schoolCount} />
+        <SocialProof studentCount={studentCount} schoolCount={schoolCount} />
         <TrustSection />
         <FinalCta />
       </main>
