@@ -148,7 +148,7 @@ export function Features() {
             Abonnér på dit skema i Google Kalender, Apple Kalender eller
             Outlook. Ændringer og aflysninger kommer med automatisk.
           </p>
-          <span className={PLATFORM_TAG}>Slås til i udvidelsen</span>
+          <span className={PLATFORM_TAG}>Slås til i udvidelsen eller appen</span>
         </article>
 
         {/* Safety net */}

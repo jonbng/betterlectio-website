@@ -99,8 +99,33 @@ export const CHANGELOG: ChangelogEntry[] = [
               {
                 text: "Beta: “Øjeblikkelig navigation” kan slås til i indstillingerne.",
               },
-              { text: "Fravær vist direkte i skemaet.", pending: true },
-              { text: "Nyt design til beskeder.", pending: true },
+              {
+                text: "Fravær vist direkte i skemaet: fravær-%, manglende årsag eller godskrevet på den enkelte time. Klik for at angive årsag.",
+              },
+              {
+                text: "Nyt design til beskeder: mapper, trådliste og samtale side om side, beskeder vist som en chat, hurtigfiltre for ulæste og flag og tastaturgenveje.",
+              },
+              {
+                text: "Karakterer: vælg skoleår, og se karaktermeddelelser og valgfag direkte fra siden.",
+              },
+              {
+                text: "Skema: nedtælling for flere timer på én gang, fuldskærm og valgfri procentvisning. Frister dækker ikke længere timens tekst.",
+              },
+              {
+                text: "Spørgeskemaer har fået nyt, mere luftigt design, så de er nemmere at udfylde.",
+              },
+              {
+                text: "Kladder: ikke-sendte beskeder, kommentarer og fraværsårsager gemmes lokalt og gendannes, hvis siden lukker.",
+              },
+              {
+                text: "Er Lectio nede, eller er du offline, viser vi din seneste kopi af lektier, opgaver, karakterer, fravær og skema.",
+              },
+              {
+                text: "Forside: flyt og skjul kortene, som du vil.",
+              },
+              {
+                text: "Chrome og Edge: knappen i værktøjslinjen viser næste time og ulæste beskeder.",
+              },
             ],
           },
         ],
@@ -128,6 +153,29 @@ export const CHANGELOG: ChangelogEntry[] = [
               {
                 text: "Fejl ved læst/ulæst, slet og flag på beskeder bliver vist i stedet for at blive skjult.",
               },
+              {
+                text: "Vi viser aldrig navne, som Lectio holder skjult (navnebeskyttelse).",
+              },
+            ],
+          },
+          {
+            title: "Nyt",
+            items: [
+              {
+                text: "Spørgeskemaer: se og udfyld dem direkte i appen.",
+              },
+              {
+                text: "Påmindelser om frister 24 og 2 timer før, og en valgfri aftenoversigt over morgendagens lektier.",
+              },
+              {
+                text: "Notifikationer om skemaændringer siger, hvilken dag det gælder, og åbner dagen i skemaet.",
+              },
+              {
+                text: "Opgaver: præcist afleveringstidspunkt, og lærerens filer og dine afleveringer kan åbnes.",
+              },
+              {
+                text: "Kalender-abonnement: dit skema i Google Kalender, Apple Kalender eller Outlook.",
+              },
             ],
           },
         ],
@@ -143,22 +191,33 @@ export const CHANGELOG: ChangelogEntry[] = [
               { text: "Fravær-% virker igen." },
               { text: "Rigtige ugenumre og lektiedatoer hen over nytår." },
               { text: "Markér som læst/ulæst virker igen." },
-              // bettermobile-mobile PR #4 (feat/stay-logged-in)
-              { text: "Langt færre log-ud.", pending: true },
-              // PR #7 (feat/ios-parity)
+              // Merged via bettermobile-mobile PR #11 (overhaul RC, incl. #4 #5 #7 #8 #13)
+              { text: "Langt færre log-ud." },
+              { text: "Beskeder og svar sendes aldrig dobbelt." },
+              { text: "Aktiviteter over flere dage vises med de rigtige tider." },
+              {
+                text: "Timerne i skemaet er lige så høje som selve timen, så korte timer ikke ser længere ud.",
+              },
+              {
+                text: "Vi viser aldrig navne, som Lectio holder skjult (navnebeskyttelse).",
+              },
+            ],
+          },
+          {
+            title: "Nyt",
+            items: [
               {
                 text: "Nye skærme: Studieplan, Modulregnskab og Ledige lokaler.",
-                pending: true,
               },
-              // PR #8 (fix/write-safety)
+              { text: "Dokumenter: gennemse mapper og åbn filer i appen." },
               {
-                text: "Beskeder og svar sendes aldrig dobbelt.",
-                pending: true,
+                text: "Kladder: svar og nye beskeder gemmes lokalt og gendannes, til de er sendt.",
               },
-              // PR #5 (fix/multiday-brick-times)
               {
-                text: "Aktiviteter over flere dage vises med de rigtige tider.",
-                pending: true,
+                text: "Spørgeskemaer: se og udfyld dem direkte i appen.",
+              },
+              {
+                text: "Kalender-abonnement: dit skema i Google Kalender, Apple Kalender eller Outlook.",
               },
             ],
           },
