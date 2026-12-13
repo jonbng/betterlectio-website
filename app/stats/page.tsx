@@ -52,7 +52,7 @@ function formatDate(value: string, includeYear = false) {
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex min-h-40 flex-col justify-between bg-white px-6 py-7 min-[720px]:min-h-48 min-[720px]:px-8 min-[720px]:py-8">
-      <p className="text-[clamp(36px,5vw,64px)] leading-none font-extrabold tracking-[0.01em] tabular-nums">
+      <p className="text-[clamp(36px,5vw,64px)] leading-none font-extrabold tracking-[-0.035em]">
         {value}
       </p>
       <p className="mt-6 max-w-[17ch] text-sm leading-snug font-semibold text-ink-muted min-[720px]:text-base">
@@ -97,7 +97,7 @@ export default async function StatsPage() {
           </div>
 
           <div className="mt-14 text-center min-[720px]:mt-20">
-            <p className="text-[clamp(92px,20vw,250px)] leading-[0.82] font-extrabold tracking-[0.012em] tabular-nums">
+            <p className="text-[clamp(92px,20vw,250px)] leading-[0.82] font-extrabold tracking-[-0.045em]">
               {number.format(stats.totalStudents)}
             </p>
             <p className="mt-8 text-lg font-bold min-[720px]:mt-12 min-[720px]:text-xl">
@@ -260,7 +260,7 @@ export default async function StatsPage() {
 
         <section className={cn(siteContainerClass, "pb-10 min-[720px]:pb-14")}>
           <div className="grid items-center gap-7 border-y border-line py-10 min-[720px]:grid-cols-[auto_1fr_auto] min-[720px]:py-12">
-            <p className="text-[clamp(72px,10vw,120px)] leading-[0.82] font-extrabold tracking-[0.012em] tabular-nums">
+            <p className="text-[clamp(72px,10vw,120px)] leading-[0.82] font-extrabold tracking-[-0.045em]">
               {number.format(stats.totalSchools)}
             </p>
             <div>
@@ -348,7 +348,7 @@ export default async function StatsPage() {
         <section className={cn(siteContainerClass, "pb-20 min-[720px]:pb-28")}>
           <div className="mx-auto max-w-[820px] text-center">
             <span className={siteEyebrow()}>Næste milepæl</span>
-            <h2 className="mx-auto mt-3 text-[clamp(64px,11vw,132px)] leading-[0.9] font-extrabold tracking-[0.012em] text-balance tabular-nums">
+            <h2 className="mx-auto mt-3 text-[clamp(64px,11vw,132px)] leading-[0.9] font-extrabold tracking-[-0.045em] text-balance">
               {stats.nextMilestone
                 ? number.format(stats.nextMilestone)
                 : "Videre herfra"}

@@ -3,68 +3,90 @@ import Image from "next/image"
 import { cn } from "@/lib/utils"
 
 /**
- * Hardware-style frames that wrap product screenshots.
- * Files live in `public/shots`: mobile App Store shots at ~1170×2532,
- * desktop captures at ~2560×1600.
+ * Frames that wrap product screenshots (public/shots/v2): desktop captures are
+ * 2560×1600 (16:10), Android phone captures 1280×2856.
  */
 
 type FrameProps = {
   src: string
   alt: string
   className?: string
+  imageClassName?: string
   priority?: boolean
   sizes?: string
 }
 
-/** iPhone-style frame. Expects a ~1170x2532 (portrait) screenshot. */
-export function PhoneFrame({ src, alt, className, priority, sizes }: FrameProps) {
+/** Phone bezel. Expects a 1280×2856 portrait screenshot. */
+export function PhoneFrame({ src, alt, className, imageClassName, priority, sizes }: FrameProps) {
   return (
     <div
       className={cn(
-        "relative rounded-[2.6rem] border border-white/10 bg-ink p-2.5 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)]",
+        "rounded-[34px] bg-ink p-[7px] shadow-[0_30px_60px_-20px_rgba(15,17,21,0.45),inset_0_0_0_1px_rgba(255,255,255,0.06)]",
         className,
       )}
     >
-      <div className="relative overflow-hidden rounded-[2rem] bg-white">
-        <Image
-          src={src}
-          alt={alt}
-          width={1170}
-          height={2532}
-          priority={priority}
-          sizes={sizes ?? "(max-width: 720px) 60vw, 320px"}
-          className="block h-auto w-full"
-        />
-      </div>
+      <Image
+        src={src}
+        alt={alt}
+        width={1280}
+        height={2856}
+        preload={priority}
+        loading={priority ? "eager" : undefined}
+        fetchPriority={priority ? "high" : undefined}
+        sizes={sizes ?? "(max-width: 640px) 45vw, 260px"}
+        className={cn("block h-auto w-full rounded-[28px]", imageClassName)}
+      />
     </div>
   )
 }
 
-/** Desktop browser chrome. Expects a ~2560x1600 (16:10) screenshot. */
-export function BrowserFrame({ src, alt, className, priority, sizes }: FrameProps) {
+function Lock() {
+  return (
+    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4" className="size-[11px]" aria-hidden="true">
+      <rect x="2.5" y="5.5" width="7" height="5" rx="1" />
+      <path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" />
+    </svg>
+  )
+}
+
+/** Light browser chrome around a 16:10 desktop screenshot. */
+export function BrowserFrame({
+  src,
+  alt,
+  className,
+  imageClassName,
+  priority,
+  sizes,
+  showUrl = true,
+}: FrameProps & { showUrl?: boolean }) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[16px] border border-line bg-white shadow-[0_40px_90px_-50px_rgba(0,0,0,0.5)]",
+        "overflow-hidden rounded-xl bg-white shadow-[0_0_0_1px_rgba(15,17,21,0.08),0_2px_6px_rgba(15,17,21,0.04),0_40px_80px_-30px_rgba(15,17,21,0.28)]",
         className,
       )}
     >
-      <div className="flex h-10 items-center gap-2 border-b border-line bg-grey px-4">
-        <span className="size-3 rounded-full bg-[#e3e3e6]" />
-        <span className="size-3 rounded-full bg-[#e3e3e6]" />
-        <span className="size-3 rounded-full bg-[#e3e3e6]" />
-        <span className="ml-3 hidden h-5 w-1/2 max-w-[320px] items-center rounded-full bg-white px-3 text-[11px] font-medium text-ink-muted sm:flex">
-          lectio.dk
-        </span>
+      <div className="flex h-9 items-center gap-[7px] border-b border-line bg-[#f7f8fa] px-3.5" aria-hidden="true">
+        <span className="size-[11px] rounded-full bg-[#e0e3e8]" />
+        <span className="size-[11px] rounded-full bg-[#e0e3e8]" />
+        <span className="size-[11px] rounded-full bg-[#e0e3e8]" />
+        {showUrl ? (
+          <span className="mx-auto flex h-[22px] min-w-0 items-center justify-center gap-1.5 rounded-[7px] bg-white px-3 text-xs text-ink-subtle shadow-[0_0_0_1px_var(--line)] min-[640px]:min-w-[220px]">
+            <Lock />
+            lectio.dk
+          </span>
+        ) : null}
       </div>
       <Image
         src={src}
         alt={alt}
         width={2560}
         height={1600}
-        priority={priority}
-        sizes={sizes ?? "(max-width: 980px) 100vw, 640px"}
-        className="block h-auto w-full"
+        preload={priority}
+        loading={priority ? "eager" : undefined}
+        fetchPriority={priority ? "high" : undefined}
+        sizes={sizes ?? "(max-width: 1020px) 100vw, 720px"}
+        className={cn("block h-auto w-full", imageClassName)}
       />
     </div>
   )

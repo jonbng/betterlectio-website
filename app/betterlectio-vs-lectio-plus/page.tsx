@@ -597,7 +597,7 @@ export default async function ComparisonPage() {
                   </span>
                 </figcaption>
                 <Image
-                  src="/shots/web-skema.png"
+                  src="/shots/v2/skema.png"
                   alt="BetterLectios farvekodede ugeskema i en browser"
                   width={2560}
                   height={1600}
@@ -895,7 +895,7 @@ function PriceFact({
       <p className="font-mono text-[10px] font-bold tracking-[0.05em] text-ink-muted uppercase">
         {product}
       </p>
-      <p className="mt-2 text-[clamp(26px,3vw,38px)] leading-none font-extrabold tracking-[-0.04em] text-ink tabular-nums">
+      <p className="mt-2 text-[clamp(26px,3vw,38px)] leading-none font-extrabold tracking-[-0.04em] text-ink">
         {price}
       </p>
       <p className="mt-2 text-xs text-ink-muted">{detail}</p>
@@ -966,7 +966,7 @@ function Rating({
   return (
     <div>
       <p className="text-[13px] font-bold text-ink-muted">{product}</p>
-      <p className="mt-2 text-[clamp(34px,4vw,50px)] leading-none font-extrabold tracking-[-0.045em] tabular-nums">
+      <p className="mt-2 text-[clamp(34px,4vw,50px)] leading-none font-extrabold tracking-[-0.045em]">
         {score}
       </p>
       <p className="mt-2 text-xs text-ink-muted tabular-nums">

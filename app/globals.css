@@ -16,6 +16,8 @@
   --color-brand-soft: var(--brand-soft);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-grey-2: var(--grey-2);
   --color-volt: var(--volt);
   --color-site-orange: var(--orange);
   --color-grey: var(--grey);
@@ -157,16 +159,18 @@
    ========================================================================= */
 
 .site {
-  /* Neutral foundation, zero chroma across the greyscale. */
-  --ink: oklch(0.18 0 0);
-  --ink-muted: oklch(0.47 0 0);
-  --grey: oklch(0.967 0 0);
-  --line: oklch(0.9 0 0);
+  /* Neutral foundation (2026 redesign, "V1"). Cool, near-neutral greys. */
+  --ink: #0f1115;
+  --ink-muted: #464b54;
+  --ink-subtle: #6b717b;
+  --grey: #f5f6f8;
+  --grey-2: #eef0f3;
+  --line: #e6e8ec;
 
-  /* Restrained blue accent (links + focus rings only). Never a large fill. */
-  --blue: oklch(0.55 0.16 258);
-  --blue-deep: oklch(0.48 0.16 258);
-  --brand-soft: oklch(0.955 0.016 258);
+  /* Brand blue from the owl app icon: primary accent, links, focus rings. */
+  --blue: #2b63da;
+  --blue-deep: #1f4fb8;
+  --brand-soft: #edf2fd;
 
   /* Kept for the few niche surfaces that still opt in. Used sparingly. */
   --orange: oklch(0.72 0.16 55);
@@ -176,14 +180,9 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(
-    1200px 640px at 50% -8%,
-    #fff 0%,
-    oklch(0.98 0 0) 60%,
-    oklch(0.972 0 0) 100%
-  );
+  background: #fff;
   color: var(--ink);
-  font-family: var(--font-sans), "Geist", system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   font-size: 15px;
   line-height: 1.6;
   overflow-x: clip;
@@ -194,122 +193,14 @@
   color: #fff;
 }
 
-/* --- soft top wash (replaces the old blue diagonal) --------------------- */
+/* --- top wash removed in the 2026 redesign (no gradients) ------------- */
 .site-diagonal {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 88vh;
-  background: radial-gradient(
-    900px 460px at 50% -10%,
-    oklch(0.955 0 0) 0%,
-    transparent 72%
-  );
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* --- before / after comparison slider ----------------------------------- */
-.ba {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--grey);
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.ba__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-/* Top layer = BetterLectio ("after"), revealed from the left up to --pos. */
-.ba__after {
-  clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
-}
-.ba__tag {
-  position: absolute;
-  top: 14px;
-  z-index: 3;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-.ba__tag--before {
-  right: 14px;
-  background: rgba(0, 0, 0, 0.62);
-  color: #fff;
-}
-.ba__tag--after {
-  left: 14px;
-  background: rgba(255, 255, 255, 0.82);
-  color: var(--ink);
-}
-.ba__handle {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--pos, 50%);
-  width: 2px;
-  margin-left: -1px;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
-  z-index: 4;
-  cursor: ew-resize;
-}
-.ba__grip {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 40px;
-  height: 40px;
-  transform: translate(-50%, -50%);
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink);
-}
-.ba__handle:focus-visible {
-  outline: none;
-}
-.ba__handle:focus-visible .ba__grip {
-  outline: 3px solid var(--blue);
-  outline-offset: 3px;
+  display: none;
 }
 
 /* --- subtle marquee (schools / proof strip) ----------------------------- */
 .marquee {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 10%,
-    #000 90%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 10%,
-    #000 90%,
-    transparent
-  );
 }
 .marquee__track {
   display: inline-flex;
@@ -329,13 +220,6 @@
   .marquee__track {
     animation: none;
   }
-}
-
-/* --- footer shell (near-black, flat) ------------------------------------ */
-.site-footer {
-  background: var(--ink);
-  color: #fff;
-  flex-shrink: 0;
 }
 
 /* --- native <details> accordion (used on the privacy page) ---------------

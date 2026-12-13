@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Geist_Mono, Schibsted_Grotesk } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -7,8 +7,13 @@ import { cn } from "@/lib/utils";
 
 import { Analytics } from "@vercel/analytics/next"
 
-// Geist is the extension's typeface, match it so the site and product read as one.
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
+// Schibsted Grotesk: a Nordic grotesk with real character at display sizes,
+// still neutral enough for body copy. Chosen for the 2026 site redesign.
+const sans = Schibsted_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+})
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -83,7 +88,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f7f7fa",
+  themeColor: "#ffffff",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -98,7 +103,7 @@ export default function RootLayout({
     <html
       lang="da"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={cn("antialiased", fontMono.variable, "font-sans", sans.variable)}
     >
       <Analytics/>
       <body>
