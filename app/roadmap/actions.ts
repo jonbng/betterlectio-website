@@ -52,7 +52,8 @@ async function currentVoteCount(
     .from("feedback_items")
     .select("roadmap_vote_count")
     .eq("id", feedbackId)
-    .single()
+    .eq("is_public", true)
+    .maybeSingle()
   return (data?.roadmap_vote_count as number | undefined) ?? 0
 }
 
@@ -64,12 +65,14 @@ export async function toggleVote(feedbackId: string): Promise<VoteResult> {
   const voterId = await getOrCreateVoterId()
   const supabase = getSupabaseAdmin()
 
-  // Item must be on the public roadmap (planned / in_progress / completed).
+  // Item must be on the public roadmap: admin-published (is_public) and
+  // planned / in_progress / completed.
   const { data: item, error: itemErr } = await supabase
     .from("feedback_items")
     .select("id, status")
     .eq("id", feedbackId)
-    .single()
+    .eq("is_public", true)
+    .maybeSingle()
   if (
     itemErr ||
     !item ||

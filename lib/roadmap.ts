@@ -4,8 +4,10 @@ import { unstable_cache } from "next/cache"
 
 import { getSupabaseAdmin } from "@/lib/supabase"
 
-// Public roadmap: planned / in_progress / completed show with real title/message.
-// Pending, review, declined, and duplicate stay hidden.
+// Public roadmap: ONLY rows an admin explicitly published (is_public = true)
+// in planned / in_progress / completed. Only the curated public copy
+// (public_title / public_description) is ever read; the student's own
+// title/message is private feedback and must never be selected here.
 export type RoadmapColumnKey = "planned" | "in_progress" | "done"
 export type RoadmapCategory = "bug" | "idea" | "other"
 
@@ -54,8 +56,8 @@ type RoadmapRow = {
   id: string
   status: string
   category: string
-  title: string | null
-  message: string
+  public_title: string | null
+  public_description: string | null
   roadmap_eta: string | null
   roadmap_sort: number | null
   roadmap_vote_count: number | null
@@ -64,32 +66,6 @@ type RoadmapRow = {
 
 function normalizeCategory(value: string): RoadmapCategory {
   return value === "bug" || value === "idea" ? value : "other"
-}
-
-function displayTitle(row: Pick<RoadmapRow, "title" | "message">): string {
-  if (row.title?.trim()) return row.title.trim()
-  const first = row.message.trim().split(/\n/)[0] ?? ""
-  return first.length > 80 ? `${first.slice(0, 77)}…` : first || "Untitled"
-}
-
-function displayDescription(
-  row: Pick<RoadmapRow, "title" | "message">,
-  title: string,
-): string | null {
-  const message = row.message.trim()
-  if (!message) return null
-  // When there's a real title, show the full message as the body.
-  if (row.title?.trim()) return message
-  // Title was derived from the first line; only show a body if there's more.
-  if (message === title || message.startsWith(title.replace(/…$/, ""))) {
-    const rest = message.includes("\n")
-      ? message.split(/\n/).slice(1).join("\n").trim()
-      : message.length > 80
-        ? message.slice(80).trim()
-        : ""
-    return rest || null
-  }
-  return message
 }
 
 async function fetchRoadmap(): Promise<RoadmapColumn[]> {
@@ -104,8 +80,9 @@ async function fetchRoadmap(): Promise<RoadmapColumn[]> {
     const { data, error } = await supabase
       .from("feedback_items")
       .select(
-        "id, status, category, title, message, roadmap_eta, roadmap_sort, roadmap_vote_count, created_at",
+        "id, status, category, public_title, public_description, roadmap_eta, roadmap_sort, roadmap_vote_count, created_at",
       )
+      .eq("is_public", true)
       .in("status", ROADMAP_STATUSES)
     if (error) throw error
 
@@ -125,18 +102,15 @@ async function fetchRoadmap(): Promise<RoadmapColumn[]> {
       return {
         key,
         label: COLUMN_LABELS[key],
-        items: rowsForColumn.map((row) => {
-          const title = displayTitle(row)
-          return {
-            id: row.id,
-            title,
-            description: displayDescription(row, title),
-            category: normalizeCategory(row.category),
-            column: key,
-            eta: row.roadmap_eta?.trim() || null,
-            voteCount: row.roadmap_vote_count ?? 0,
-          }
-        }),
+        items: rowsForColumn.map((row) => ({
+          id: row.id,
+          title: row.public_title?.trim() || "Kommende forbedring",
+          description: row.public_description?.trim() || null,
+          category: normalizeCategory(row.category),
+          column: key,
+          eta: row.roadmap_eta?.trim() || null,
+          voteCount: row.roadmap_vote_count ?? 0,
+        })),
       }
     })
   } catch (err) {
