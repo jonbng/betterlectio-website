@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils"
 
 const NAV_LINKS = [
   { href: "/stats", label: "Impact" },
+  { href: "/nyt", label: "Nyt" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/feedback", label: "Feedback" },
   { href: "/privatliv", label: "Privatliv" },

@@ -123,6 +123,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li className="mb-3">
+                <Link href="/nyt" className={FOOTER_LINK_CLASS}>
+                  Nyt i BetterLectio
+                </Link>
+              </li>
+              <li className="mb-3">
                 <Link href="/roadmap" className={FOOTER_LINK_CLASS}>
                   Roadmap
                 </Link>

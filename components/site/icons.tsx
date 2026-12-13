@@ -120,6 +120,19 @@ export const Sparkles = (p: IconProps) => (
   </Stroke>
 )
 
+export const Calendar = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+    <path d="M3.5 10h17M8 3v4M16 3v4" />
+  </Stroke>
+)
+
+export const Gauge = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M4 18a8 8 0 1 1 16 0M12 18l4-6" />
+  </Stroke>
+)
+
 export const Smartphone = (p: IconProps) => (
   <Stroke {...p}>
     <rect x="7" y="3" width="10" height="18" rx="2.5" />
