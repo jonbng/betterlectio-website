@@ -211,7 +211,7 @@ function Fact({
 }) {
   return (
     <article className="flex min-h-52 flex-col justify-between bg-white p-6 min-[720px]:p-8">
-      <p className="text-[clamp(42px,6vw,72px)] leading-none font-extrabold tracking-[-0.055em] tabular-nums">
+      <p className="text-[clamp(42px,6vw,72px)] leading-none font-extrabold tracking-[-0.055em]">
         {value}
       </p>
       <div className="mt-8">
@@ -969,7 +969,7 @@ export default async function PressePage() {
                 sizes="(min-width: 900px) 44vw, 100vw"
                 className="object-cover object-center outline -outline-offset-1 outline-black/10"
               />
-              <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-4 bg-gradient-to-t from-black/72 via-black/28 to-transparent px-6 pt-24 pb-6 text-white min-[500px]:flex-row min-[500px]:items-end min-[500px]:justify-between min-[720px]:px-8 min-[720px]:pb-8">
+              <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-4 bg-black/60 px-6 pt-5 pb-6 text-white min-[500px]:flex-row min-[500px]:items-end min-[500px]:justify-between min-[720px]:px-8 min-[720px]:pb-8">
                 <div>
                   <p className="text-lg font-extrabold tracking-[-0.02em]">
                     Jonathan Bangert

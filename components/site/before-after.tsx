@@ -1,104 +1,85 @@
 "use client"
 
 import Image from "next/image"
-import { useCallback, useRef, useState } from "react"
+import { useState } from "react"
 
 import { cn } from "@/lib/utils"
 
 type BeforeAfterProps = {
   beforeSrc: string
   afterSrc: string
-  beforeLabel?: string
-  afterLabel?: string
   beforeAlt: string
   afterAlt: string
+  beforeLabel?: string
+  afterLabel?: string
   className?: string
 }
 
 /**
- * Drag-to-compare slider. Bottom layer is the "before" (plain Lectio) image;
- * the "after" (BetterLectio) is clipped from the left up to the handle. Works
- * with pointer/touch and the keyboard (focus the handle, use arrow keys).
+ * Drag-to-compare slider. The bottom layer is plain Lectio; BetterLectio is
+ * clipped from the left up to the handle. A native range input sits on top,
+ * so pointer, touch and keyboard (arrow keys) all work and screen readers get
+ * a real slider.
  */
 export function BeforeAfter({
   beforeSrc,
   afterSrc,
-  beforeLabel = "Lectio i dag",
-  afterLabel = "BetterLectio",
   beforeAlt,
   afterAlt,
+  beforeLabel = "Lectio",
+  afterLabel = "BetterLectio",
   className,
 }: BeforeAfterProps) {
-  const [pos, setPos] = useState(50)
-  const ref = useRef<HTMLDivElement>(null)
-  const dragging = useRef(false)
-
-  const setFromClientX = useCallback((clientX: number) => {
-    const el = ref.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const next = ((clientX - rect.left) / rect.width) * 100
-    setPos(Math.min(100, Math.max(0, next)))
-  }, [])
+  const [pos, setPos] = useState(52)
 
   return (
     <div
-      ref={ref}
-      className={cn("ba", className)}
-      style={{ "--pos": `${pos}%` } as React.CSSProperties}
-      onPointerDown={(e) => {
-        dragging.current = true
-        e.currentTarget.setPointerCapture(e.pointerId)
-        setFromClientX(e.clientX)
-      }}
-      onPointerMove={(e) => {
-        if (dragging.current) setFromClientX(e.clientX)
-      }}
-      onPointerUp={() => {
-        dragging.current = false
-      }}
+      className={cn(
+        "group relative aspect-[3/4] touch-pan-y overflow-hidden rounded-2xl bg-white select-none shadow-[0_0_0_1px_rgba(15,17,21,0.08),0_40px_80px_-40px_rgba(15,17,21,0.3)] min-[640px]:aspect-[16/10]",
+        className,
+      )}
+      style={{ "--p": `${pos}%` } as React.CSSProperties}
     >
       <Image
         src={beforeSrc}
         alt={beforeAlt}
         width={2560}
         height={1600}
-        priority
-        sizes="(max-width: 980px) 100vw, 620px"
-        className="ba__img"
+        sizes="(max-width: 1200px) 100vw, 1136px"
+        className="absolute inset-0 size-full object-cover object-left-top"
       />
       <Image
         src={afterSrc}
         alt={afterAlt}
         width={2560}
         height={1600}
-        priority
-        sizes="(max-width: 980px) 100vw, 620px"
-        className="ba__img ba__after"
+        sizes="(max-width: 1200px) 100vw, 1136px"
+        className="absolute inset-0 size-full object-cover object-left-top [clip-path:inset(0_calc(100%-var(--p))_0_0)]"
       />
 
-      <span className="ba__tag ba__tag--before">{beforeLabel}</span>
-      <span className="ba__tag ba__tag--after">{afterLabel}</span>
+      <span className="pointer-events-none absolute top-4 left-4 rounded-lg bg-ink px-2.5 py-[5px] text-[13px] font-semibold text-white">
+        {afterLabel}
+      </span>
+      <span className="pointer-events-none absolute top-4 right-4 rounded-lg bg-white/95 px-2.5 py-[5px] text-[13px] font-semibold text-ink shadow-[0_0_0_1px_var(--line)]">
+        {beforeLabel}
+      </span>
 
+      <input
+        type="range"
+        min={0}
+        max={100}
+        value={pos}
+        onChange={(e) => setPos(Number(e.target.value))}
+        aria-label={`Træk for at sammenligne ${afterLabel} med ${beforeLabel}`}
+        className="peer absolute inset-0 z-10 m-0 size-full cursor-ew-resize opacity-0"
+      />
       <div
-        className="ba__handle"
-        role="slider"
-        tabIndex={0}
-        aria-label="Sammenlign Lectio og BetterLectio"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(pos)}
-        aria-valuetext={`${Math.round(pos)}% BetterLectio vist`}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") setPos((p) => Math.max(0, p - 4))
-          if (e.key === "ArrowRight") setPos((p) => Math.min(100, p + 4))
-          if (e.key === "Home") setPos(0)
-          if (e.key === "End") setPos(100)
-        }}
+        className="pointer-events-none absolute inset-y-0 left-[var(--p)] -ml-px w-0.5 bg-white shadow-[0_0_0_1px_rgba(15,17,21,0.15)] peer-focus-visible:[&>span]:outline-[3px] peer-focus-visible:[&>span]:outline-offset-[3px] peer-focus-visible:[&>span]:outline-brand"
+        aria-hidden="true"
       >
-        <span className="ba__grip" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M9 6 4 12l5 6M15 6l5 6-5 6" />
+        <span className="absolute top-1/2 left-1/2 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-[0_6px_18px_-4px_rgba(15,17,21,0.35),0_0_0_1px_rgba(15,17,21,0.08)]">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5">
+            <path d="M7 5l-5 5 5 5M13 5l5 5-5 5" />
           </svg>
         </span>
       </div>
