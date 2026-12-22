@@ -46,7 +46,7 @@ const PRESS_PHONE_HREF = PRESS_PHONE.replace(/[^+\d]/g, "")
 
 // Update the age on Jonathan's birthday.
 const FOUNDER_AGE = 18
-const FOUNDER_HOMETOWN = "Sorø"
+const FOUNDER_HOMETOWN = "Roskilde"
 const AVAILABILITY = "Jonathan er i Danmark og klar til interview frem til 4. januar 2027."
 
 // Approved by Jonathan on 12 Dec 2026.
