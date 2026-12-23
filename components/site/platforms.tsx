@@ -48,7 +48,7 @@ function StoreLink({
   )
 }
 
-/* Brand marks, simplified, in their own colours. */
+/* Google Play mark, simplified, in its own colours. */
 const PlayMark = (
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path fill="#34A853" d="M3.6 2.3L13.5 12l-9.9 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z" />
@@ -57,27 +57,13 @@ const PlayMark = (
     <path fill="#EA4335" d="M13.5 12l3.5 3.4-12.3 6.3c-.4.2-.8.2-1.1 0z" />
   </svg>
 )
-const ChromeMark = (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="12" r="10" fill="#EA4335" />
-    <path fill="#FBBC04" d="M12 12l8.7-5A10 10 0 0112 22z" />
-    <path fill="#34A853" d="M12 12L3.3 7A10 10 0 0012 22z" />
-    <circle cx="12" cy="12" r="4.4" fill="#fff" />
-    <circle cx="12" cy="12" r="3.4" fill="#4285F4" />
-  </svg>
-)
-const FirefoxMark = (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="12" r="10" fill="#FF7139" />
-    <circle cx="12" cy="12" r="5" fill="#FFD567" />
-  </svg>
-)
-const EdgeMark = (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="12" r="10" fill="#0C8BD9" />
-    <path fill="#5FD068" d="M5 15a8 8 0 0014 2c-4 1.5-8-.5-8-4 0-2 2-3.5 4-3.5 3 0 5 2 5 2A8 8 0 005 15z" />
-  </svg>
-)
+
+/** Official browser logos. Files, not inline SVG, so their gradient ids can't clash. */
+function BrowserLogo({ name }: { name: "chrome" | "firefox" | "edge" }) {
+  return (
+    <Image src={`/browsers/${name}.svg`} alt="" width={22} height={22} className="size-[22px] shrink-0" />
+  )
+}
 
 export function Platforms() {
   const detected = usePlatform()
@@ -141,9 +127,9 @@ export function Platforms() {
               Lægger sig oven på lectio.dk, så Lectio bliver pænere og hurtigere på computeren.
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5">
-              <StoreLink href={DOWNLOAD_LINKS.chrome} platform="chrome" pre="Tilføj til" name="Chrome" icon={ChromeMark} />
-              <StoreLink href={DOWNLOAD_LINKS.firefox} platform="firefox" pre="Tilføj til" name="Firefox" icon={FirefoxMark} />
-              <StoreLink href={DOWNLOAD_LINKS.edge} platform="edge" pre="Tilføj til" name="Edge" icon={EdgeMark} />
+              <StoreLink href={DOWNLOAD_LINKS.chrome} platform="chrome" pre="Tilføj til" name="Chrome" icon={<BrowserLogo name="chrome" />} />
+              <StoreLink href={DOWNLOAD_LINKS.firefox} platform="firefox" pre="Tilføj til" name="Firefox" icon={<BrowserLogo name="firefox" />} />
+              <StoreLink href={DOWNLOAD_LINKS.edge} platform="edge" pre="Tilføj til" name="Edge" icon={<BrowserLogo name="edge" />} />
             </div>
             <div className="mt-auto pt-10">
               <BrowserFrame
